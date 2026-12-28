@@ -106,25 +106,25 @@ export function PageHero({
       {image && (
         <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-20 mix-blend-luminosity" />
       )}
-      <div className="container-lotka relative py-10 sm:py-16 lg:py-20">
+      <div className="container-lotka relative py-8 sm:py-10 lg:py-12">
         {breadcrumbs && (
-          <div className="mb-4 sm:mb-6 [&_*]:text-white/70 [&_span.font-semibold]:text-white">
+          <div className="mb-3 sm:mb-4 [&_*]:text-white/70 [&_span.font-semibold]:text-white">
             <Breadcrumbs items={breadcrumbs} />
           </div>
         )}
         {eyebrow && (
-          <span className="mb-3 inline-flex rounded-full bg-white/10 px-3.5 py-1.5 text-[11px] font-bold text-turq-soft backdrop-blur sm:mb-4 sm:px-4 sm:text-xs">
+          <span className="mb-2.5 inline-flex rounded-full bg-white/10 px-3.5 py-1 text-[11px] font-bold text-turq-soft backdrop-blur sm:mb-3 sm:px-4 sm:text-xs">
             {eyebrow}
           </span>
         )}
         <h1 className="animate-fade-up text-2xl font-black sm:text-4xl lg:text-5xl">{title}</h1>
         {description && (
-          <p className="animate-fade-up mt-3 max-w-2xl text-sm leading-7 text-white/75 sm:mt-4 sm:text-base sm:leading-8" style={{ animationDelay: "120ms" }}>
+          <p className="animate-fade-up mt-2.5 max-w-2xl text-sm leading-7 text-white/75 sm:mt-3 sm:text-base sm:leading-8" style={{ animationDelay: "120ms" }}>
             {description}
           </p>
         )}
       </div>
-      <svg className="block h-7 w-full text-foam sm:h-12" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden>
+      <svg className="block h-5 w-full text-foam sm:h-8 lg:h-10" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden>
         <path fill="currentColor" d="M0,30 C240,70 480,0 720,30 C960,60 1200,10 1440,40 L1440,60 L0,60 Z" />
       </svg>
     </section>

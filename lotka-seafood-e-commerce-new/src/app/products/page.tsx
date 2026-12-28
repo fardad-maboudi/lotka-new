@@ -61,7 +61,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
         ]}
       />
 
-      <div className="container-lotka relative z-10 mt-4 grid gap-5 pb-14 sm:mt-6 sm:gap-8 sm:pb-20 lg:mt-6 lg:grid-cols-12 lg:pb-24">
+      <div className="container-lotka relative z-10 mt-2 grid gap-4 pb-6 sm:mt-3 sm:gap-6 sm:pb-8 lg:grid-cols-12 lg:pb-10">
         <aside className="lg:col-span-3">
           <div className="lg:sticky lg:top-24">
             <Suspense fallback={<div className="card hidden h-96 animate-pulse lg:block" />}>
@@ -70,7 +70,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
           </div>
         </aside>
 
-        <section className="min-w-0 space-y-4 sm:space-y-6 lg:col-span-9">
+        <section className="min-w-0 space-y-4 sm:space-y-5 lg:col-span-9">
           <div className="card flex flex-col gap-3 p-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4">
             <form action="/products" method="get" role="search" className="relative flex-1 sm:max-w-md">
               {filters.category && <input type="hidden" name="category" value={filters.category} />}

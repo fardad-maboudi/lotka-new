@@ -62,7 +62,7 @@ export function ProductCard({ product, index = 0 }: { product: ProductCardData; 
         </div>
 
         <Link href={`/products/${product.slug}`} className="block">
-          <h3 className="line-clamp-2 min-h-[2.4rem] text-[13px] font-black leading-snug text-navy transition-colors group-hover:text-ocean sm:min-h-[2.75rem] sm:text-base">
+          <h3 className="line-clamp-2 text-[13px] font-black leading-snug text-navy transition-colors group-hover:text-ocean sm:text-base">
             {product.name}
           </h3>
         </Link>
