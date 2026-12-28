@@ -299,11 +299,11 @@ export default async function HomePage() {
 
       {/* ============================ FRESH SECTION ============================ */}
       <section className="container-lotka py-8 sm:py-10">
-        <div className="grid items-center gap-6 overflow-hidden rounded-[2rem] bg-navy text-white sm:rounded-[2.5rem] lg:grid-cols-2 lg:gap-12">
-          <Reveal className="relative aspect-[16/10] h-full min-h-[220px] overflow-hidden sm:aspect-[4/3] sm:min-h-[320px] lg:order-first lg:aspect-auto lg:min-h-[420px]">
-            <img src={pexels(40427585, 1200, 900)} alt="بازار تازه‌ی ماهی" className="img-zoom absolute inset-0 h-full w-full object-cover" />
-          </Reveal>
-          <Reveal delay={120} className="p-6 pt-0 sm:p-12 lg:pt-12 lg:ps-0">
+        <div className="grid overflow-hidden rounded-[2rem] bg-navy text-white sm:rounded-[2.5rem] lg:grid-cols-2 lg:items-stretch">
+          <div className="relative h-60 w-full min-w-0 overflow-hidden sm:h-80 lg:h-full lg:min-h-[420px]">
+            <img src={pexels(40427585, 1200, 900)} alt="بازار تازه‌ی ماهی" className="absolute inset-0 h-full w-full object-cover" />
+          </div>
+          <Reveal delay={120} className="flex min-w-0 flex-col justify-center p-6 sm:p-10 lg:p-12 xl:p-14">
             <span className="eyebrow !bg-white/10 !text-turq-soft">صید روزانه</span>
             <h2 className="mt-4 text-2xl font-black leading-snug sm:mt-5 sm:text-4xl sm:leading-tight">از بندر تا آشپزخانه‌ی شما، در کمتر از ۲۴ ساعت</h2>
             <p className="mt-3 text-sm leading-7 text-white/70 sm:mt-4 sm:leading-8">
