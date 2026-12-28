@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowLeft, Search } from "lucide-react";
+import { ArrowLeft, ArrowUpDown, Search } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
+import { SelectMenu } from "@/components/select-menu";
 import type { ProductCard as ProductData } from "@/lib/data";
 import { formatPrice, toFa } from "@/lib/shop";
 
@@ -57,14 +58,14 @@ export function CategoryExplorer({ categories, featured }: { categories: Categor
   const featuredList = featured.filter((p) => active === "all" || p.categorySlug === active).slice(0, 4);
 
   return (
-    <div className="space-y-14">
-      <div className="card flex flex-col gap-5 p-5 lg:flex-row lg:items-center lg:justify-between">
+    <div className="space-y-10 sm:space-y-14">
+      <div className="card relative z-20 flex flex-col gap-4 p-4 sm:p-5 xl:flex-row xl:items-center xl:justify-between">
         <div className="flex flex-wrap gap-2">
           {[{ slug: "all", name: "همه" }, ...categories.map((c) => ({ slug: c.slug, name: c.name }))].map((c) => (
             <button
               key={c.slug}
               onClick={() => setActive(c.slug)}
-              className={`rounded-full px-4 py-2 text-sm font-bold transition duration-300 ${
+              className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold transition duration-300 ${
                 active === c.slug ? "bg-navy text-white shadow-lg" : "bg-foam text-navy/70 hover:-translate-y-0.5 hover:bg-turq-soft hover:text-ocean"
               }`}
             >
@@ -72,16 +73,21 @@ export function CategoryExplorer({ categories, featured }: { categories: Categor
             </button>
           ))}
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <div className="relative">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="relative flex-1 sm:flex-initial">
             <Search className="pointer-events-none absolute end-4 top-1/2 h-4 w-4 -translate-y-1/2 text-navy/40" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="جستجو در دسته‌ها..." className="input h-11 rounded-full pe-11 ps-4 sm:w-60" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="جستجو در دسته‌ها..." className="input h-11 w-full rounded-full pe-11 ps-4 sm:w-60" />
           </div>
-          <select value={sort} onChange={(e) => setSort(e.target.value)} className="input h-11 rounded-full px-4 sm:w-56">
-            {SORTS.map((s) => (
-              <option key={s.value} value={s.value}>{s.label}</option>
-            ))}
-          </select>
+          <SelectMenu
+            ariaLabel="مرتب‌سازی دسته‌بندی‌ها"
+            value={sort}
+            onChange={setSort}
+            options={SORTS}
+            variant="pill"
+            align="end"
+            leadingIcon={<ArrowUpDown className="h-3.5 w-3.5" />}
+            className="w-full sm:w-auto [&>button]:w-full sm:[&>button]:w-auto sm:[&>button]:min-w-[180px]"
+          />
         </div>
       </div>
 

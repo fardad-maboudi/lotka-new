@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { getAllProducts, getCategories, getTestimonials } from "@/lib/data";
 import { ProductCard } from "@/components/product-card";
+import { ProductSlider } from "@/components/product-slider";
 import { HeroShowcase } from "@/components/hero-showcase";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading, Stars } from "@/components/ui";
@@ -31,7 +32,7 @@ export default async function HomePage() {
     getTestimonials(),
   ]);
 
-  const daily = products.filter((p) => p.isDaily).slice(0, 4);
+  const daily = products.filter((p) => p.isDaily);
   const offers = products.filter((p) => p.isOffer && p.discountPercent > 0).sort((a, b) => b.discountPercent - a.discountPercent);
   const popular = [...products].sort((a, b) => b.popularity - a.popularity).slice(0, 8);
   const recommended = products.filter((p) => p.isRecommended).slice(0, 4);
@@ -178,12 +179,8 @@ export default async function HomePage() {
               action={<Link href="/products?sort=newest" className="btn-ghost">جدیدترین‌ها</Link>}
             />
           </Reveal>
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:grid-cols-4">
-            {daily.map((p, i) => (
-              <Reveal key={p.id} delay={i * 90}>
-                <ProductCard product={p} index={i} />
-              </Reveal>
-            ))}
+          <div className="mt-6 rounded-[2rem] border border-navy/5 bg-foam p-3.5 sm:mt-10 sm:rounded-[2.25rem] sm:p-6">
+            <ProductSlider products={daily} />
           </div>
         </div>
       </section>

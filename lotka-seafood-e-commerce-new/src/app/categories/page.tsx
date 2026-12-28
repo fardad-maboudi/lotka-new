@@ -1,4 +1,5 @@
 import { getAllProducts, getCategories } from "@/lib/data";
+import { pexels } from "@/lib/shop";
 import { CategoryExplorer, type CategoryInfo } from "@/components/category-explorer";
 import { PageHero } from "@/components/ui";
 
@@ -30,8 +31,9 @@ export default async function CategoriesPage() {
         title="دسته‌بندی‌ها"
         description="ماهی تازه، میگو، ماهی دودی، مرغ، گوشت قرمز و خاویار. هر دسته را فیلتر و مرتب کنید یا محصولات ویژه‌اش را ببینید."
         breadcrumbs={[{ label: "خانه", href: "/" }, { label: "دسته‌بندی‌ها" }]}
+        image={pexels(38549526, 1600, 800)}
       />
-      <div className="container-lotka -mt-6 pb-24">
+      <div className="container-lotka relative z-10 mt-2 pb-16 sm:mt-3 lg:pb-24">
         <CategoryExplorer categories={infos} featured={featured} />
       </div>
     </main>
