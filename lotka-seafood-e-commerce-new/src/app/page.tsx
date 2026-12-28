@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { getAllProducts, getCategories, getTestimonials } from "@/lib/data";
 import { ProductCard } from "@/components/product-card";
+import { HeroShowcase } from "@/components/hero-showcase";
 import { Reveal } from "@/components/reveal";
 import { SectionHeading, Stars } from "@/components/ui";
 import { NewsletterForm } from "@/components/newsletter-form";
@@ -36,6 +37,37 @@ export default async function HomePage() {
   const recommended = products.filter((p) => p.isRecommended).slice(0, 4);
   const featuredOffer = offers[0];
   const heroProduct = products.find((p) => p.slug === "trout-fillet") ?? products[0];
+  const salmonProduct = products.find((p) => p.slug === "salmon-norway");
+  const shrimpProduct = products.find((p) => p.slug === "vannamei-shrimp");
+  const heroSlides = [
+    {
+      id: "seafood",
+      label: "ماهی تازه",
+      subtitle: "پرفروش امروز",
+      title: heroProduct?.name ?? "فیله ماهی قزل‌آلای تازه",
+      image: pexels(38549526, 1000, 1250),
+      alt: "ترکیب تازه‌ی غذاهای دریایی",
+      price: heroProduct?.price,
+    },
+    {
+      id: "salmon",
+      label: "سالمون نروژی",
+      subtitle: "پیشنهاد ویژه سرآشپز",
+      title: salmonProduct?.name ?? "ماهی سالمون نروژی",
+      image: pexels(34530208, 1000, 1250),
+      alt: "فیله سالمون تازه‌ی نروژی",
+      price: salmonProduct?.price,
+    },
+    {
+      id: "shrimp",
+      label: "میگوی تازه",
+      subtitle: "صید روز بندر",
+      title: shrimpProduct?.name ?? "میگو وانامی ۴۰/۵۰",
+      image: pexels(33653815, 1000, 1250),
+      alt: "میگوی تازه‌ی وانامی",
+      price: shrimpProduct?.price,
+    },
+  ];
 
   return (
     <main className="overflow-hidden">
@@ -52,6 +84,9 @@ export default async function HomePage() {
                 روی میز خانواده‌ی شما
               </span>
             </h1>
+            <div className="mt-8 lg:hidden">
+              <HeroShowcase slides={heroSlides} />
+            </div>
             <p className="mt-6 max-w-xl text-base leading-8 text-white/75 sm:text-lg">
               ماهی تازه، میگوی درجه‌یک، ماهی دودی، مرغ و گوشت قرمز با توزین دقیق، بسته‌بندی وکیوم و زنجیره‌ی سرد کامل از انبار تا در خانه‌ی شما.
             </p>
@@ -77,27 +112,8 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="relative lg:col-span-6">
-            <div className="absolute -inset-6 rounded-[3rem] bg-turq/20 blur-3xl" />
-            <div className="relative mx-auto aspect-[4/5] max-w-md overflow-hidden rounded-[2.5rem] shadow-lift ring-1 ring-white/20 animate-fade-up">
-              <img src={pexels(38549526, 1000, 1250)} alt="ترکیب تازه‌ی غذاهای دریایی" className="h-full w-full object-cover" />
-              <div className="absolute inset-x-5 bottom-5 flex items-center gap-4 rounded-3xl bg-white/85 p-4 text-navy backdrop-blur-xl">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-navy text-turq">
-                  <Fish className="h-6 w-6" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="text-xs text-navy/60">پرفروش امروز</div>
-                  <div className="truncate font-black">فیله ماهی قزل‌آلای تازه</div>
-                </div>
-                <div className="text-sm font-black">{formatPrice(heroProduct?.price ?? 0)}</div>
-              </div>
-            </div>
-            <div className="animate-float-slow absolute -start-4 top-10 hidden rounded-2xl bg-white p-4 text-navy shadow-lift sm:block">
-              <div className="flex items-center gap-2 text-xs font-bold"><Snowflake className="h-4 w-4 text-ocean" /> زنجیره‌ی سرد ۰ تا ۴°C</div>
-            </div>
-            <div className="animate-float-slow absolute -end-2 bottom-24 hidden rounded-2xl bg-gold p-4 text-navy shadow-lift sm:block" style={{ animationDelay: "1.5s" }}>
-              <div className="flex items-center gap-2 text-xs font-black"><Award className="h-4 w-4" /> ۱۰ سال اعتماد</div>
-            </div>
+          <div className="relative hidden lg:col-span-6 lg:block">
+            <HeroShowcase slides={heroSlides} />
           </div>
         </div>
 
