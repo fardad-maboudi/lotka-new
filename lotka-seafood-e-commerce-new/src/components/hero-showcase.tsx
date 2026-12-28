@@ -32,13 +32,13 @@ export function HeroShowcase({ slides }: { slides: HeroSlide[] }) {
       />
 
       {/* Main featured image card */}
-      <div className="relative aspect-[4/4.3] overflow-hidden rounded-[2.5rem] shadow-lift ring-1 ring-white/20">
+      <div className="relative aspect-[4/4.4] overflow-hidden rounded-[2rem] shadow-lift ring-1 ring-white/20 sm:aspect-[4/4.3] sm:rounded-[2.5rem]">
         {slides.map((slide, idx) => (
           <img
             key={slide.id}
             src={slide.image}
             alt={slide.alt}
-            className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ${
+            className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] ${
               idx === activeIndex ? "scale-100 opacity-100" : "pointer-events-none scale-105 opacity-0"
             }`}
           />
@@ -51,32 +51,33 @@ export function HeroShowcase({ slides }: { slides: HeroSlide[] }) {
         />
 
         {/* Active slide caption badge */}
-        <div className="absolute inset-x-4 bottom-16 flex items-center gap-3 rounded-2xl bg-white/88 px-4 py-3 text-navy shadow-soft backdrop-blur-xl sm:inset-x-5 sm:bottom-[4.5rem]">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-navy text-turq">
-            <Fish className="h-5 w-5" />
+        <div className="absolute inset-x-3 bottom-14 flex items-center gap-2.5 rounded-2xl bg-white/90 px-3 py-2.5 text-navy shadow-soft backdrop-blur-xl sm:inset-x-5 sm:bottom-[4.5rem] sm:gap-3 sm:px-4 sm:py-3">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-navy text-turq sm:h-10 sm:w-10">
+            <Fish className="h-4 w-4 sm:h-5 sm:w-5" />
           </span>
           <div className="min-w-0 flex-1">
-            <div className="text-[11px] text-navy/60">{active.subtitle}</div>
-            <div className="truncate text-sm font-black">{active.title}</div>
+            <div className="text-[10px] text-navy/60 sm:text-[11px]">{active.subtitle}</div>
+            <div className="truncate text-xs font-black sm:text-sm">{active.title}</div>
           </div>
           {typeof active.price === "number" && active.price > 0 && (
-            <div className="shrink-0 text-xs font-black sm:text-sm">{formatPrice(active.price)}</div>
+            <div className="shrink-0 text-[11px] font-black sm:text-sm">{formatPrice(active.price)}</div>
           )}
         </div>
 
         {/* Category / slide switcher pill buttons along bottom */}
-        <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-center gap-2 sm:inset-x-5 sm:bottom-5">
+        <div className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-center gap-1.5 sm:inset-x-5 sm:bottom-5 sm:gap-2">
           {slides.map((slide, idx) => {
             const isActive = idx === activeIndex;
             return (
               <button
                 key={slide.id}
                 type="button"
+                aria-pressed={isActive}
                 onClick={() => setActiveIndex(idx)}
-                className={`rounded-full px-4 py-1.5 text-xs font-black transition duration-200 cursor-pointer ${
+                className={`min-h-[34px] whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-black transition-[transform,background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.96] cursor-pointer sm:px-4 sm:text-xs ${
                   isActive
-                    ? "bg-gold text-navy shadow-soft scale-[1.03]"
-                    : "bg-white/90 text-navy/80 backdrop-blur hover:bg-white hover:text-navy"
+                    ? "bg-gold text-navy shadow-soft"
+                    : "bg-white/90 text-navy/85 backdrop-blur hover:bg-white hover:text-navy"
                 }`}
               >
                 {slide.label}

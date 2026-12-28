@@ -32,24 +32,29 @@ export function NewsletterForm({ variant = "dark" }: { variant?: "dark" | "light
   return (
     <form onSubmit={onSubmit} className="w-full">
       <div
-        className={`flex flex-col gap-2 rounded-full p-1.5 sm:flex-row ${
+        className={`flex flex-col gap-2.5 rounded-3xl p-2 sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:p-1.5 ${
           dark ? "bg-white/10 ring-1 ring-white/15 backdrop-blur" : "bg-white shadow-soft ring-1 ring-navy/5"
         }`}
       >
         <input
           type="email"
+          inputMode="email"
+          autoCapitalize="none"
+          autoCorrect="off"
+          enterKeyHint="send"
           required
+          aria-label="نشانی ایمیل"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="ایمیل خود را وارد کنید"
-          className={`min-w-0 flex-1 bg-transparent px-5 py-3 text-sm outline-none ${
-            dark ? "text-white placeholder:text-white/50" : "text-navy placeholder:text-navy/40"
+          className={`min-w-0 flex-1 rounded-2xl bg-transparent px-4 py-3 text-base outline-none sm:rounded-full sm:px-5 sm:text-sm ${
+            dark ? "text-white placeholder:text-white/55" : "text-navy placeholder:text-navy/45"
           }`}
         />
         <button
           type="submit"
           disabled={status === "loading"}
-          className="btn-accent !px-6 !py-3 disabled:opacity-60"
+          className="btn-accent w-full !px-6 !py-3.5 disabled:opacity-60 sm:w-auto sm:!py-3"
         >
           {status === "loading" ? "در حال ثبت..." : "عضویت"}
           <ArrowLeft className="h-4 w-4" />
