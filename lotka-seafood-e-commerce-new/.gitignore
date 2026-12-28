@@ -1,0 +1,9 @@
+node_modules
+.next
+.vinext
+.wrangler
+dist
+.env
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
