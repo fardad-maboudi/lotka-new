@@ -178,7 +178,7 @@ export function ProductFilters({
           checked={params.get("offer") === "1"}
           onChange={(e) => update("offer", e.target.checked ? "1" : "")}
         />
-        <span className="relative h-6 w-11 shrink-0 rounded-full bg-navy/15 transition-colors duration-150 peer-checked:bg-coral after:absolute after:end-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-transform after:duration-150 after:ease-[cubic-bezier(0.23,1,0.32,1)] peer-checked:after:-translate-x-5" />
+        <span className="relative h-6 w-11 shrink-0 rounded-full bg-navy/15 transition-colors duration-150 peer-checked:bg-coral after:absolute after:start-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-transform after:duration-150 after:ease-[cubic-bezier(0.23,1,0.32,1)] peer-checked:after:translate-x-5 rtl:peer-checked:after:-translate-x-5" />
       </label>
     </div>
   );

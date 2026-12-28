@@ -49,19 +49,21 @@ export default function AboutPage() {
         </Reveal>
       </section>
 
-      <section className="bg-white py-20">
-        <div className="container-lotka grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="bg-white py-12 sm:py-20">
+        <div className="container-lotka grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
           {[
             { icon: Award, t: "۱۰ سال سابقه", d: "تجربه‌ی مستمر در بازار آبزیان تازه" },
             { icon: Users, t: "+۵۰ هزار مشتری", d: "خانواده‌هایی که به ما اعتماد کرده‌اند" },
             { icon: Fish, t: "۲۰+ گونه", d: "از ماهی‌های شمال تا میگو و خاویار" },
             { icon: HeartHandshake, t: "۹۹٪ رضایت", d: "در کیفیت، وزن و زمان تحویل" },
           ].map((s, i) => (
-            <Reveal key={s.t} delay={i * 90}>
-              <div className="rounded-[2rem] bg-foam p-7 transition duration-500 hover:-translate-y-1 hover:shadow-soft">
-                <s.icon className="h-8 w-8 text-ocean" />
-                <h3 className="mt-5 text-lg font-black">{s.t}</h3>
-                <p className="mt-2 text-sm leading-7 text-navy/60">{s.d}</p>
+            <Reveal key={s.t} delay={i * 90} className="h-full">
+              <div className="flex h-full flex-col rounded-2xl bg-foam p-4 text-center transition duration-500 hover:-translate-y-1 hover:shadow-soft sm:rounded-[2rem] sm:p-7 sm:text-start">
+                <span className="mx-auto grid h-11 w-11 place-items-center rounded-xl bg-turq-soft text-ocean sm:mx-0 sm:h-12 sm:w-12 sm:rounded-2xl">
+                  <s.icon className="h-5 w-5 sm:h-6 sm:w-6" />
+                </span>
+                <h3 className="mt-3 text-base font-black sm:mt-5 sm:text-lg">{s.t}</h3>
+                <p className="mt-1.5 text-xs leading-6 text-navy/60 sm:mt-2 sm:text-sm sm:leading-7">{s.d}</p>
               </div>
             </Reveal>
           ))}
@@ -69,17 +71,72 @@ export default function AboutPage() {
       </section>
 
       <section className="container-lotka py-20">
-        <SectionHeading eyebrow="مسیر ما" title="ده سال، چهار مرحله‌ی مهم" />
-        <ol className="relative mt-14 space-y-10 border-s-2 border-turq/30 ps-8">
-          {TIMELINE.map((t, i) => (
-            <Reveal key={t.year} delay={i * 100} as="li">
-              <span className="absolute -start-[9px] mt-1.5 h-4 w-4 rounded-full bg-turq ring-4 ring-foam" />
-              <div className="text-sm font-black text-ocean">{toFa(t.year)}</div>
-              <h3 className="mt-1 text-xl font-black">{t.title}</h3>
-              <p className="mt-2 max-w-2xl text-sm leading-7 text-navy/65">{t.text}</p>
-            </Reveal>
-          ))}
-        </ol>
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            <SectionHeading eyebrow="مسیر ما" title="ده سال، چهار مرحله‌ی مهم" />
+            <ol className="relative mt-12 space-y-10 border-s-2 border-turq/30 ps-8">
+              {TIMELINE.map((t, i) => (
+                <Reveal key={t.year} delay={i * 100} as="li">
+                  <span
+                    className={`absolute -start-[9px] mt-1.5 h-4 w-4 rounded-full bg-turq ring-4 ring-foam ${
+                      i === TIMELINE.length - 1 ? "animate-pulse-ring" : ""
+                    }`}
+                  />
+                  <div className="text-sm font-black text-ocean">{toFa(t.year)}</div>
+                  <h3 className="mt-1 text-xl font-black">{t.title}</h3>
+                  <p className="mt-2 max-w-2xl text-sm leading-7 text-navy/65">{t.text}</p>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+
+          <Reveal delay={160} className="relative lg:col-span-6">
+            <div className="relative mx-auto max-w-lg pb-12 pt-4">
+              <div className="pointer-events-none absolute -inset-4 rounded-[3rem] bg-turq/20 blur-3xl" aria-hidden="true" />
+              <div
+                className="pointer-events-none absolute -end-4 -top-2 h-[82%] w-[86%] rounded-[2.5rem] bg-turq-soft/80 ring-1 ring-turq/20"
+                aria-hidden="true"
+              />
+
+              <div className="group relative aspect-[4/4.2] overflow-hidden rounded-[2.25rem] shadow-lift ring-1 ring-white/60">
+                <img
+                  src={pexels(38549526, 900, 1000)}
+                  alt="تأمین تازه‌ی آبزیان لوتکا"
+                  className="img-zoom h-full w-full object-cover"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-navy/70 via-navy/20 to-transparent" />
+                <div className="absolute bottom-5 start-5 end-5 flex items-center justify-between text-white">
+                  <div>
+                    <div className="text-[11px] text-white/75">از ۱۳۹۵ تا امروز</div>
+                    <div className="text-sm font-black">زنجیره‌ی سرد و تأمین مستقیم</div>
+                  </div>
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold text-navy shadow-soft">
+                    <Fish className="h-5 w-5" />
+                  </span>
+                </div>
+              </div>
+
+              <div
+                className="animate-float-slow absolute -start-4 bottom-2 hidden w-44 overflow-hidden rounded-2xl border-4 border-white shadow-lift sm:block"
+                style={{ animationDelay: "1.2s" }}
+              >
+                <img
+                  src={pexels(33653815, 500, 400)}
+                  alt="میگوی تازه‌ی لوتکا"
+                  className="aspect-[5/4] w-full object-cover"
+                />
+              </div>
+
+              <div
+                className="animate-float-slow absolute -end-3 top-10 rounded-2xl bg-navy px-4 py-3 text-white shadow-lift sm:-end-6"
+                style={{ animationDelay: "2.4s" }}
+              >
+                <div className="text-lg font-black text-gold">{toFa("۱۳۹۵ → ۱۴۰۴")}</div>
+                <div className="text-[11px] text-white/70">رشد پیوسته و شفاف</div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       <section className="container-lotka pb-24">

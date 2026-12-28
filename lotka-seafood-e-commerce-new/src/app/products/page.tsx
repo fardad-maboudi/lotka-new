@@ -5,7 +5,7 @@ import { getAllProducts, getCategories, filterProducts, type ProductFilters } fr
 import { ProductCard } from "@/components/product-card";
 import { ActiveFilterChips, ProductFilters as FilterPanel, SortSelect } from "@/components/product-filters";
 import { EmptyState, PageHero } from "@/components/ui";
-import { toFa } from "@/lib/shop";
+import { pexels, toFa } from "@/lib/shop";
 
 export const dynamic = "force-dynamic";
 
@@ -54,6 +54,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
         eyebrow={activeCategory ? "دسته‌بندی" : "فروشگاه"}
         title={activeCategory ? activeCategory.name : "همه‌ی محصولات"}
         description={activeCategory?.description ?? "کالاهای تازه‌ی لوتکا با قیمت هر کیلو، وزن خالص و بارکد روی برچسب."}
+        image={activeCategory?.imageUrl ?? pexels(4370906, 1600, 800)}
         breadcrumbs={[
           { label: "خانه", href: "/" },
           { label: "محصولات", href: "/products" },

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { PageHero } from "@/components/ui";
+import { pexels } from "@/lib/shop";
 
 export const metadata = { title: "سوالات متداول" };
 
@@ -45,6 +46,7 @@ export default function FaqPage() {
         eyebrow="راهنما"
         title="سوالات متداول"
         description="پاسخ سوال‌های رایج درباره‌ی سفارش، توزین، پرداخت و ارسال را اینجا پیدا کنید."
+        image={pexels(34530208, 1600, 800)}
         breadcrumbs={[{ label: "خانه", href: "/" }, { label: "سوالات متداول" }]}
       />
       <div className="container-lotka -mt-6 grid gap-8 pb-24 lg:grid-cols-12">
